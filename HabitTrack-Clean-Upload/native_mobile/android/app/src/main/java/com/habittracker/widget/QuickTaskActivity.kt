@@ -17,6 +17,8 @@ class QuickTaskActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        @Suppress("DEPRECATION")
+        overridePendingTransition(0, 0)
         setContentView(R.layout.activity_quick_task)
 
         // Full-screen translucent overlay so card takes ~94% screen width without title bar

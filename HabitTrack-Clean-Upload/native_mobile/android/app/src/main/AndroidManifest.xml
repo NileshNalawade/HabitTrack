@@ -59,31 +59,35 @@
                 android:resource="@xml/expense_widget_info" />
         </receiver>
 
-        <!-- Background Action Receiver for 1-Tap Widget Completion & Quick Logging -->
+        <!-- Background Action Receiver for 1-Tap Widget Completion, Quick Logging & App Update Refresh -->
         <receiver
             android:name=".widget.WidgetActionReceiver"
-            android:exported="false" />
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
 
-        <!-- Floating Quick Expense Dialog Activity (Completely isolated task; NEVER brings MainActivity forward) -->
+        <!-- Floating Quick Expense Dialog Activity (SingleInstance isolated task; NEVER brings MainActivity forward) -->
         <activity
             android:name=".widget.QuickExpenseActivity"
             android:theme="@style/Theme.QuickPopupOverlay"
             android:exported="false"
             android:taskAffinity="com.habittracker.widgetpopup"
-            android:launchMode="singleTask"
+            android:launchMode="singleInstance"
             android:allowTaskReparenting="false"
             android:finishOnTaskLaunch="true"
             android:noHistory="true"
             android:excludeFromRecents="true"
             android:windowSoftInputMode="stateAlwaysVisible|adjustResize" />
 
-        <!-- Floating Quick Task Dialog Activity (Completely isolated task; NEVER brings MainActivity forward) -->
+        <!-- Floating Quick Task Dialog Activity (SingleInstance isolated task; NEVER brings MainActivity forward) -->
         <activity
             android:name=".widget.QuickTaskActivity"
             android:theme="@style/Theme.QuickPopupOverlay"
             android:exported="false"
             android:taskAffinity="com.habittracker.widgetpopup"
-            android:launchMode="singleTask"
+            android:launchMode="singleInstance"
             android:allowTaskReparenting="false"
             android:finishOnTaskLaunch="true"
             android:noHistory="true"

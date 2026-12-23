@@ -51,6 +51,7 @@ class ExpenseWidgetProvider : AppWidgetProvider() {
                 )
             }
 
+            views.setOnClickPendingIntent(R.id.btn_widget_quick_10, createBroadcastPendingIntent(WidgetActionReceiver.ACTION_QUICK_ADD_10, 510))
             views.setOnClickPendingIntent(R.id.btn_widget_quick_20, createBroadcastPendingIntent(WidgetActionReceiver.ACTION_QUICK_ADD_20, 520))
             views.setOnClickPendingIntent(R.id.btn_widget_quick_50, createBroadcastPendingIntent(WidgetActionReceiver.ACTION_QUICK_ADD_50, 550))
             views.setOnClickPendingIntent(R.id.btn_widget_quick_100, createBroadcastPendingIntent(WidgetActionReceiver.ACTION_QUICK_ADD_100, 600))
@@ -64,9 +65,9 @@ class ExpenseWidgetProvider : AppWidgetProvider() {
             }
             val pendingDialog = PendingIntent.getActivity(
                 context,
-                5035,
+                5036,
                 quickExpenseIntent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             views.setOnClickPendingIntent(R.id.btn_widget_open_dialog, pendingDialog)
             views.setOnClickPendingIntent(R.id.widget_expense_total_text, pendingDialog)
